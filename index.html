@@ -768,12 +768,12 @@ body{
     <div class="setbox">
       <div class="setlbl">⏰ 時刻に間に合ったときの演出</div>
       <div class="seg3" id="timingSeg">
-        <button data-tm="off">なし<br><small>いつも金色の「できた！」</small></button>
-        <button data-tm="bonus">間に合ったらごほうび<br><small>遅れても「できた！」は同じ</small></button>
-        <button data-tm="strict">間に合った／遅れた<br><small>金シールと銀シールで分ける</small></button>
+        <button data-tm="off">判定しない<br><small>いつも 🌟</small></button>
+        <button data-tm="bonus">🌟 と 💮 で分ける<br><small>遅れても 金のまま</small></button>
+        <button data-tm="strict">金 と 銀 で分ける<br><small>遅れたことも 見せる</small></button>
       </div>
       <label class="graceline" id="graceLine">
-        遅れてもセーフにする時間
+        何分すぎまで「間に合った」にするか
         <select id="graceSel">
           <option value="0">ちょうどまで</option>
           <option value="3">3分すぎまで</option>
@@ -783,8 +783,12 @@ body{
         </select>
       </label>
       <div class="setnote">
-        時刻を入れていないカードは、いつも普通の「できた！」になります。<br>
-        「間に合った」の判定は<b>カードを押した時刻</b>で決まります（後から押すと遅れ扱い）。
+        カードのうらは <b>いつもキラキラの金</b>です。間に合ったかどうかで変わるのは、シール（🌟／💮）と
+        ことばだけ（「金 と 銀 で分ける」を選んだときだけ、遅れた札が銀になります）。<br>
+        時刻を入れていないカードは判定しないので 🌟 です。<br>
+        19:00 の予定で猶予が5分なら、<b>19:05 までに押せば「間に合った」</b>。判定は
+        <b>カードを押した時刻</b>で決まるので、後からまとめて押すと遅れ扱いになります。<br>
+        ぜんぶ できたとき、遅れが1枚もなければ <b>🏆 ぱーふぇくと</b>、1枚でもあれば「ぜんぶ できた！」になります。
       </div>
     </div>
 
@@ -1155,14 +1159,23 @@ function judge(it){
   return (now.getHours() * 60 + now.getMinutes()) <= limit;
 }
 /* うら面の見た目（class と note） */
+/* うら面の見た目。
+   かんがえ方：**遅れても とりあげない**。
+   うらは いつも キラキラの金で、間に合ったかどうかで変わるのは
+   シール（🌟／💮）と ことば だけ。
+   （前は 遅れると 背景のキラキラが消えて くすんだオレンジになっていた。
+     3歳には 足すのは分かっても 引かれるのは ただの罰に見えるのでやめた。
+     「金と銀で分ける」を選んだときだけ、はっきり分ける） */
 function backStyle(id){
-  /* 「なし」でも きんキラ。時間で差をつけないだけで、できた演出は いつも金 */
-  if(!timingOn()) return { cls:" ontime", note:"" };
+  if(!timingOn()) return { cls:" ontime", note:"", seal:"🌟" };
   var r = state.done.tim[id];
-  if(r === true)  return { cls:" ontime", note:"⏰ じかんどおり！" };
-  if(r === false && state.timing.mode === "strict")
-    return { cls:" late", note:"じかんは すぎたけど" };
-  return { cls:"", note:"" };
+  if(r === true)  return { cls:" ontime", note:"⏰ じかんどおり！", seal:"🌟" };
+  if(r === false){
+    if(state.timing.mode === "strict")
+      return { cls:" late", note:"じかんは すぎたけど", seal:"💮" };
+    return { cls:" ontime", note:"", seal:"💮" };   /* 金のまま。シールだけ 💮 */
+  }
+  return { cls:" ontime", note:"", seal:"🌟" };      /* 時刻なし＝判定していない */
 }
 
 function render(){
@@ -1211,7 +1224,7 @@ function render(){
           (tp ? "<span class=\"readbtn\" data-clock=\"1\" title=\"とけいの よみかた\">" + READICON + "</span>" : "") +
         "</div>" +
         "<div class=\"face back" + bs.cls + "\">" +
-          "<div class=\"seal\">" + (bs.cls === " ontime" ? "🌟" : "💮") + "</div>" +
+          "<div class=\"seal\">" + bs.seal + "</div>" +
           "<div class=\"txt\">できた！</div>" +
           (bs.note ? "<div class=\"bnote\">" + bs.note + "</div>" : "") +
           "<div class=\"bsub\">" + esc(it.x).replace(/\n/g,"<br>") + "</div>" +
@@ -1377,7 +1390,7 @@ function toggle(it, el){
   var bs = backStyle(it.id);
   var back = el.querySelector(".back");
   back.className = "face back" + bs.cls;
-  back.querySelector(".seal").textContent = (bs.cls === " ontime" ? "🌟" : "💮");
+  back.querySelector(".seal").textContent = bs.seal;
   var noteEl = back.querySelector(".bnote");
   if(bs.note){
     if(!noteEl){
@@ -1440,9 +1453,13 @@ var confettiTimer = null;
 function isPerfect(items){
   var total = items ? items.length : 0;
   if(total === 0) return false;
-  /* 「なし」は 時間を見ないので、ぜんぶできたら ぱーふぇくと */
+  /* 「判定しない」は 時間を見ないので、ぜんぶできたら ぱーふぇくと */
   if(!timingOn()) return true;
-  return countOnTime(items) === total;
+  /* 時刻を入れていないカードは 判定していないので 数に入れない。
+     （前は countOnTime === total だったので、時刻なしのカードが1枚でもあると
+       どうやっても ぱーふぇくとに ならなかった）
+     「遅れた」が1枚も なければ ぱーふぇくと */
+  return !items.some(function(it){ return state.done.tim[it.id] === false; });
 }
 
 function celebrate(items){
