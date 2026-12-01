@@ -426,10 +426,53 @@ body{
   box-shadow:0 18px 40px rgba(0,0,0,.3)}
 .panel h2{margin:0 0 4px;font-size:21px}
 .hint{font-size:13px;color:#7e8b94;margin:0 0 12px;line-height:1.7}
-.mode{display:flex;gap:8px;margin-bottom:10px}
-.mode button{flex:1;border:2px solid #e3e9ed;background:#fff;border-radius:12px;padding:11px;
-  font-family:var(--font);font-size:16px;font-weight:800;color:#8c9aa4;cursor:pointer}
-.mode button.on{border-color:#2f6fd0;background:#eef5ff;color:#1d4f96}
+
+/* ----- 入口と、その先の画面 ----- */
+.mpage[hidden]{display:none}
+.mhead{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;
+  border-bottom:2px solid #e8edf2}
+.mhead h2{margin:0;font-size:21px;font-weight:900;color:#2b3942;flex:1}
+.mhead h3{margin:0;font-size:17px;font-weight:900;color:#4b5a63}
+.xbtn{flex:none;border:none;background:#eef3f7;border-radius:10px;width:36px;height:36px;
+  font-size:15px;font-weight:800;color:#5d6b74;cursor:pointer;font-family:var(--font)}
+.backbtn{flex:none;display:flex;align-items:center;gap:5px;border:none;border-radius:11px;
+  padding:9px 12px 9px 9px;background:#eef2f5;color:#4b5a63;font-family:var(--font);
+  font-size:14px;font-weight:800;cursor:pointer}
+.backbtn svg{width:14px;height:14px}
+.backbtn:active{transform:translateY(2px)}
+.mlead{margin:0 0 12px;font-size:14px;font-weight:700;color:#67757e}
+.mcards{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.mcard{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:15px 14px;
+  border:2px solid #dde3e8;border-radius:16px;background:#f7f9fa;cursor:pointer;font-family:var(--font)}
+.mcard:active{transform:translateY(2px)}
+.mcard .mi{flex:none;width:44px;height:44px;border-radius:12px;background:#697a84;
+  display:flex;align-items:center;justify-content:center}
+.mcard .mi svg{width:23px;height:23px}
+.mcard .mt{flex:1;min-width:0}
+.mcard .mt1{display:block;font-size:17px;font-weight:800;color:#4b5a63}
+.mcard .mt2{display:block;margin-top:3px;font-size:12px;font-weight:700;line-height:1.45;color:#67757e}
+/* 入口カードの色＝その先の画面のタイトルの色 */
+.mcard.c-day{border-color:#c9dcea;background:#f1f6fa}
+.mcard.c-day .mi{background:#3f6f9e}
+.mcard.c-day .mt1{color:#35618c}
+.mcard.c-day .mt2{color:#5a7892}
+.mcard.c-base{border-color:#cfe0d5;background:#f1f7f3}
+.mcard.c-base .mi{background:#3f6b4d}
+.mcard.c-base .mt1{color:#35603f}
+.mcard.c-base .mt2{color:#5a7a63}
+.mcard.c-ensh{border-color:#e4d8c0;background:#faf6ee}
+.mcard.c-ensh .mi{background:#8a6d3b}
+.mcard.c-ensh .mt1{color:#7a5f30}
+.mcard.c-ensh .mt2{color:#7d6a4a}
+.mhead.h-day{border-bottom-color:#e5eef5}
+.mhead.h-day h3{color:#35618c}
+.mhead.h-day .backbtn{background:#eaf1f7;color:#35618c}
+.mhead.h-base{border-bottom-color:#e4efe8}
+.mhead.h-base h3{color:#35603f}
+.mhead.h-base .backbtn{background:#ebf2ed;color:#35603f}
+.mhead.h-ensh{border-bottom-color:#f1ebdd}
+.mhead.h-ensh h3{color:#7a5f30}
+.mhead.h-ensh .backbtn{background:#f3efe6;color:#7a5f30}
 .datebar{display:flex;align-items:center;gap:8px;margin-bottom:10px;background:#eef5ff;
   border-radius:12px;padding:7px 9px}
 .datebar button{border:none;background:#fff;border-radius:9px;height:38px;padding:0 12px;
@@ -482,19 +525,42 @@ body{
 .toggle input{width:20px;height:20px}
 .toggle small{color:#9aa7af;font-weight:700}
 
-/* じかんの えんしゅつ 設定 */
-.setbox{background:#fffaf0;border:2px solid #ffe2b0;border-radius:14px;padding:12px;margin:6px 0 14px}
-.setbox .setlbl{font-size:15px;font-weight:800;color:#8a5a00;margin-bottom:8px}
-.seg3{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.seg3 button{flex:1;min-width:150px;border:2px solid #f0dfc0;background:#fff;border-radius:11px;
-  padding:9px 8px;font-family:var(--font);font-size:14px;font-weight:800;color:#a89272;cursor:pointer;
-  line-height:1.35}
-.seg3 button.on{border-color:#f0a020;background:#fff3d4;color:#7c4a00}
-.graceline{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#8a5a00;flex-wrap:wrap}
-.graceline select{font-family:var(--font);font-size:15px;font-weight:800;padding:7px 8px;
-  border:1px solid #e2cfa8;border-radius:9px;background:#fff;color:#7c4a00}
-.graceline.dim{opacity:.45;pointer-events:none}
-.setnote{font-size:12px;color:#a08a60;font-weight:700;margin-top:8px;line-height:1.6}
+/* ===== 演出の設定 ===== */
+.tmlead{margin:0 0 4px;font-size:12.5px;line-height:1.65;font-weight:700;color:#5d6b74}
+.tmlead b{color:#2b3942}
+.tmlead2{margin:0 0 11px;font-size:11.5px;line-height:1.5;font-weight:700;color:#7d8790}
+.tmopts{display:flex;flex-direction:column;gap:9px}
+.tmopt{display:flex;align-items:center;gap:10px;padding:11px 12px;border:2px solid #e0e6ea;
+  border-radius:14px;background:#fff;cursor:pointer}
+.tmopt.on{border-color:#8a6d3b;background:#faf6ee}
+.tmopt > input{flex:none;width:20px;height:20px;margin:0;accent-color:#8a6d3b}
+.tmopt .tmtx{flex:1;min-width:0}
+.tmopt .tmname{display:block;font-size:14.5px;font-weight:800;color:#2b3942}
+.tmopt.on .tmname{color:#6b5429}
+.tmopt .tmdesc{display:block;margin-top:3px;font-size:11.5px;line-height:1.55;font-weight:700;color:#5d6b74}
+.tmopt .tmdesc b{color:#4a3f2c}
+.tmopt .tmdesc .sub{color:#8a7a5e}
+.tmopt .tag{margin-left:6px;padding:2px 7px;border-radius:99px;background:#8a6d3b;
+  font-size:10px;font-weight:800;color:#fff;vertical-align:2px}
+.tmprev{flex:none;display:flex;gap:11px}
+.chip{position:relative;width:38px;height:44px;border-radius:10px;border:3px solid #fff;
+  box-shadow:0 2px 5px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;font-size:19px}
+.chip.gold{background:radial-gradient(circle at 50% 38%,#fff6c9,#ffc53d 62%,#f59e0b)}
+.chip.silv{background:radial-gradient(circle at 50% 38%,#f8fbfc,#cbd8e2 62%,#aabecd)}
+.chip .ot{position:absolute;right:-7px;bottom:-6px;width:21px;height:21px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);font-size:11px;
+  display:flex;align-items:center;justify-content:center}
+.gracebox{background:#f7f9fb;border-radius:14px;padding:13px 14px;margin:14px 0 0}
+.gracebox.dim{opacity:.45;pointer-events:none}
+.gracehd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gracehd .gl{font-size:13px;font-weight:800;color:#2b3942}
+.gracebox select{flex:none;font-family:var(--font);font-size:13.5px;font-weight:800;padding:7px 9px;
+  border:1.5px solid #cfd8e3;border-radius:10px;background:#fff;color:#2b3942}
+.gracebox .gex{margin:9px 0 0;font-size:11.5px;line-height:1.6;font-weight:700;color:#5d6b74}
+.gracebox .gex b{color:#2b3942}
+.tmnotes{margin:13px 0 16px;display:flex;flex-direction:column;gap:7px}
+.tmnotes p{margin:0;font-size:11.5px;line-height:1.6;font-weight:700;color:#67757e}
+.tmnotes b{color:#4a5760}
 
 /* ===== 印刷 ===== */
 .printarea{display:none}
@@ -722,90 +788,191 @@ body{
 <!-- おとなメニュー -->
 <div class="sheetmodal" id="modal">
   <div class="panel">
-    <h2>大人メニュー</h2>
 
-    <div class="mode">
-      <button data-mode="base">いつもの予定</button>
-      <button data-mode="day" class="on">この日だけ変更</button>
-    </div>
-
-    <div class="datebar" id="datebar" style="display:none">
-      <button id="dPrev">◀ 前の日</button>
-      <div class="dcur" id="dCur">　</div>
-      <button id="dNext">次の日 ▶</button>
-    </div>
-
-    <p class="hint" id="hintBase">
-      時刻は <b>24時間</b> で入れてください（例：19:00）。カードには時計と「よるの 7じ」の読みで出ます。<br>
-      言葉の途中にスペースを入れると、そこで改行されます。<br>
-      曜日ボタンで「月・木だけ」のように出す日を選べます（全部消灯＝毎日）。
-    </p>
-    <p class="hint" id="hintDay" style="display:none">
-      <b>この日だけ</b>時刻を変えたり、お休みにしたり、予定を足したりできます。<br>
-      いつもの予定はそのままです。変更した項目にはカードに 📌 が付きます。
-    </p>
-
-    <div class="seg">
-      <button data-eslot="morning" class="on">☀️ 朝</button>
-      <button data-eslot="evening">🌙 夜</button>
-    </div>
-
-    <div class="rows" id="rows"></div>
-
-    <div class="emopal" id="emopal"></div>
-
-    <div class="actions" id="baseActions" style="margin-bottom:14px">
-      <button class="btn wide" id="addRow">＋ やることを追加</button>
-      <button class="btn" id="sortBtn">時刻順に並べる</button>
-      <button class="btn" id="restoreBtn">初期内容に戻す</button>
-    </div>
-
-    <div class="actions" id="dayActions" style="margin-bottom:14px;display:none">
-      <button class="btn blue wide" id="addDayRow">＋ この日だけの予定を追加</button>
-      <button class="btn" id="clearDay">この日の変更を消す</button>
-    </div>
-
-    <div class="setbox">
-      <div class="setlbl">⏰ 時間に遅れたとき どうするか</div>
-      <div class="seg3" id="timingSeg">
-        <button data-tm="off">遅れても 同じ<br><small>時間は判定しない</small></button>
-        <button data-tm="bonus">遅れても 金<br><small>シールが 💮 になる</small></button>
-        <button data-tm="strict">遅れたら 銀<br><small>「じかんは すぎたけど」</small></button>
+    <!-- ===== 入口 ===== -->
+    <div class="mpage" id="pgHome">
+      <div class="mhead">
+        <h2>大人メニュー</h2>
+        <button class="xbtn" id="homeX" aria-label="閉じる">✕</button>
       </div>
-      <label class="graceline" id="graceLine">
-        何分すぎまで「間に合った」にするか
-        <select id="graceSel">
-          <option value="0">ちょうどまで</option>
-          <option value="3">3分すぎまで</option>
-          <option value="5">5分すぎまで</option>
-          <option value="10">10分すぎまで</option>
-          <option value="15">15分すぎまで</option>
-        </select>
+      <p class="mlead">何をしますか。</p>
+
+      <div class="mcards">
+        <button class="mcard c-day" type="button" data-go="day">
+          <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="#fff" stroke="none"/></svg></span>
+          <span class="mt">
+            <span class="mt1">この日だけ 予定を変える</span>
+            <span class="mt2" id="cardDaySub">　</span>
+          </span>
+        </button>
+
+        <button class="mcard c-base" type="button" data-go="base">
+          <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a7 7 0 0 1 12-3l3 3"/><path d="M19 4v5h-5"/><path d="M20 15a7 7 0 0 1-12 3l-3-3"/><path d="M5 20v-5h5"/></svg></span>
+          <span class="mt">
+            <span class="mt1">いつもの予定を変える</span>
+            <span class="mt2" id="cardBaseSub">　</span>
+          </span>
+        </button>
+
+        <button class="mcard c-ensh" type="button" data-go="ensh">
+          <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 1.6M9 2h6"/></svg></span>
+          <span class="mt">
+            <span class="mt1">演出の設定</span>
+            <span class="mt2" id="cardEnshSub">　</span>
+          </span>
+        </button>
+
+        <button class="mcard" type="button" data-go="other">
+          <span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span>
+          <span class="mt">
+            <span class="mt1">そのほか</span>
+            <span class="mt2">おなまえ・音・アイコン・印刷・設定の持ち出し</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button class="btn wide" id="resetBtn">今日のシールを全部戻す</button>
+        <button class="btn primary wide" id="closeBtn">閉じる</button>
+      </div>
+    </div>
+
+    <!-- ===== 予定を変える（この日だけ／いつもの の2つで使う） ===== -->
+    <div class="mpage" id="pgEdit" hidden>
+      <div class="mhead" id="editHead">
+        <button class="backbtn" type="button" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>大人メニュー</button>
+        <h3 id="editTitle">この日だけ 予定を変える</h3>
+      </div>
+
+      <div class="datebar" id="datebar" style="display:none">
+        <button id="dPrev">◀ 前の日</button>
+        <div class="dcur" id="dCur">　</div>
+        <button id="dNext">次の日 ▶</button>
+      </div>
+
+      <p class="hint" id="hintBase">
+        時刻は <b>24時間</b> で入れてください（例：19:00）。カードには時計と「よるの 7じ」の読みで出ます。<br>
+        言葉の途中にスペースを入れると、そこで改行されます。<br>
+        曜日ボタンで「月・木だけ」のように出す日を選べます（全部消灯＝毎日）。
+      </p>
+      <p class="hint" id="hintDay" style="display:none">
+        <b>この日だけ</b>時刻を変えたり、お休みにしたり、予定を足したりできます。<br>
+        いつもの予定はそのままです。変更した項目にはカードに 📌 が付きます。
+      </p>
+
+      <div class="seg">
+        <button data-eslot="morning" class="on">☀️ 朝</button>
+        <button data-eslot="evening">🌙 夜</button>
+      </div>
+
+      <div class="rows" id="rows"></div>
+
+      <div class="emopal" id="emopal"></div>
+
+      <div class="actions" id="baseActions" style="margin-bottom:14px">
+        <button class="btn wide" id="addRow">＋ やることを追加</button>
+        <button class="btn" id="sortBtn">時刻順に並べる</button>
+        <button class="btn" id="restoreBtn">初期内容に戻す</button>
+      </div>
+
+      <div class="actions" id="dayActions" style="margin-bottom:14px;display:none">
+        <button class="btn blue wide" id="addDayRow">＋ この日だけの予定を追加</button>
+        <button class="btn" id="clearDay">この日の変更を消す</button>
+      </div>
+    </div>
+
+    <!-- ===== 演出の設定 ===== -->
+    <div class="mpage" id="pgEnsh" hidden>
+      <div class="mhead h-ensh">
+        <button class="backbtn" type="button" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>大人メニュー</button>
+        <h3>演出の設定</h3>
+      </div>
+
+      <p class="tmlead"><b>時間に遅れたとき、うらをどうするか</b>を選びます。間に合ったときは どれも キラキラの金に 🌟 です。</p>
+      <p class="tmlead2">右の2枚は、左が「間に合った」・右が「遅れた」ときの うらです。</p>
+
+      <div class="tmopts" id="timingSeg">
+
+        <label class="tmopt" data-tm="off">
+          <input type="radio" name="tmmode" value="off">
+          <span class="tmtx">
+            <span class="tmname">時間に遅れても ぜんぶ同じ</span>
+            <span class="tmdesc">時間は判定しません。何時に押しても 🌟 です。</span>
+          </span>
+          <span class="tmprev">
+            <span class="chip gold" role="img" aria-label="キラキラの金に 星">🌟</span>
+            <span class="chip gold" role="img" aria-label="遅れても 同じ">🌟</span>
+          </span>
+        </label>
+
+        <label class="tmopt" data-tm="bonus">
+          <input type="radio" name="tmmode" value="bonus">
+          <span class="tmtx">
+            <span class="tmname">時間に遅れても 金<span class="tag">おすすめ</span></span>
+            <span class="tmdesc">間に合うと「じかんどおり」が付きます。<b>遅れても金のまま</b>で、シールが 💮 になります。<span class="sub">（最後のお祝い演出も変わります）</span></span>
+          </span>
+          <span class="tmprev">
+            <span class="chip gold" role="img" aria-label="キラキラの金に 星と じかんどおり">🌟<span class="ot" aria-hidden="true">⏰</span></span>
+            <span class="chip gold" role="img" aria-label="キラキラの金に 花">💮</span>
+          </span>
+        </label>
+
+        <label class="tmopt" data-tm="strict">
+          <input type="radio" name="tmmode" value="strict">
+          <span class="tmtx">
+            <span class="tmname">時間に遅れたら 銀</span>
+            <span class="tmdesc">銀になり「じかんは すぎたけど できた！」と出ます。<b>遅れが子どもにも分かります。</b></span>
+          </span>
+          <span class="tmprev">
+            <span class="chip gold" role="img" aria-label="キラキラの金に 星と じかんどおり">🌟<span class="ot" aria-hidden="true">⏰</span></span>
+            <span class="chip silv" role="img" aria-label="銀に 花">💮</span>
+          </span>
+        </label>
+
+      </div>
+
+      <div class="gracebox" id="graceLine">
+        <label class="gracehd">
+          <span class="gl">何分すぎまで「間に合った」にするか</span>
+          <select id="graceSel">
+            <option value="0">ちょうどまで</option>
+            <option value="3">3分すぎまで</option>
+            <option value="5">5分すぎまで</option>
+            <option value="10">10分すぎまで</option>
+            <option value="15">15分すぎまで</option>
+          </select>
+        </label>
+        <p class="gex" id="graceEx">　</p>
+      </div>
+
+      <div class="tmnotes">
+        <p>・時刻を入れていないカードは、判定しないので 🌟 です。</p>
+        <p>・間に合ったかどうかは<b>カードを押した時刻</b>で決まります。あとでまとめて押すと、遅れたことになります。</p>
+        <p>・ぜんぶ できたとき、遅れが1枚もなければ <b>🏆 ぱーふぇくと</b>、1枚でもあれば「ぜんぶ できた！」。</p>
+      </div>
+    </div>
+
+    <!-- ===== そのほか ===== -->
+    <div class="mpage" id="pgOther" hidden>
+      <div class="mhead">
+        <button class="backbtn" type="button" data-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>大人メニュー</button>
+        <h3>そのほか</h3>
+      </div>
+
+      <label class="nameline">お名前
+        <input id="nameIn" maxlength="8" placeholder="たろう" autocomplete="off">
+        <small>の できたよボード</small>
       </label>
-      <div class="setnote">
-        カードのうらは <b>いつもキラキラの金</b>です。間に合ったかどうかで変わるのは、シール（🌟／💮）と
-        ことばだけ（「金 と 銀 で分ける」を選んだときだけ、遅れた札が銀になります）。<br>
-        時刻を入れていないカードは判定しないので 🌟 です。<br>
-        19:00 の予定で猶予が5分なら、<b>19:05 までに押せば「間に合った」</b>。判定は
-        <b>カードを押した時刻</b>で決まるので、後からまとめて押すと遅れ扱いになります。<br>
-        ぜんぶ できたとき、遅れが1枚もなければ <b>🏆 ぱーふぇくと</b>、1枚でもあれば「ぜんぶ できた！」になります。
+      <label class="toggle"><input type="checkbox" id="soundChk"> できたときに音を鳴らす</label>
+      <label class="toggle" style="margin-bottom:14px"><input type="checkbox" id="iconChk">
+        カードに絵（アイコン）を出す　<small>／ 消すと時計だけのカードになります</small></label>
+
+      <div class="actions">
+        <button class="btn wide" id="ioBtn">📋 設定の書き出し／読み込み</button>
+        <button class="btn wide" id="printBtn">🖨 マグネット用に印刷する</button>
       </div>
     </div>
 
-    <label class="nameline">お名前
-      <input id="nameIn" maxlength="8" placeholder="たろう" autocomplete="off">
-      <small>の できたよボード</small>
-    </label>
-    <label class="toggle"><input type="checkbox" id="soundChk"> できたときに音を鳴らす</label>
-    <label class="toggle" style="margin-bottom:14px"><input type="checkbox" id="iconChk">
-      カードに絵（アイコン）を出す　<small>／ 消すと時計だけのカードになります</small></label>
-
-    <div class="actions">
-      <button class="btn" id="resetBtn">今日のシールを全部戻す</button>
-      <button class="btn" id="ioBtn">📋 設定の書き出し／読み込み</button>
-      <button class="btn" id="printBtn">🖨 マグネット用に印刷する</button>
-      <button class="btn primary wide" id="closeBtn">閉じる</button>
-    </div>
   </div>
 </div>
 
@@ -1638,11 +1805,18 @@ function paintSettings(){
   $("soundBtn").textContent = state.sound ? "🔔" : "🔕";
   $("soundChk").checked = state.sound;
   $("iconChk").checked  = (state.icons !== false);
-  Array.prototype.forEach.call(document.querySelectorAll("#timingSeg button"), function(b){
-    b.classList.toggle("on", b.dataset.tm === state.timing.mode);
+  Array.prototype.forEach.call(document.querySelectorAll("#timingSeg .tmopt"), function(l){
+    var on = (l.dataset.tm === state.timing.mode);
+    l.classList.toggle("on", on);
+    var r = l.querySelector("input");
+    if(r) r.checked = on;
   });
   $("graceSel").value = String(state.timing.grace);
   $("graceLine").classList.toggle("dim", !timingOn());
+  var g = state.timing.grace || 0;
+  $("graceEx").innerHTML = "19:00 の予定なら、<b>19:" + ("0" + g).slice(-2) +
+    " までに押せば「間に合った」</b>になります。";
+  paintHome();
 }
 
 /* タイトルは おなまえから 組み立てる（空なら 「できたよボード」だけ） */
@@ -1982,25 +2156,72 @@ function toast(msg){
 }
 
 function segs(){ return document.querySelectorAll(".seg button"); }
-function modes(){ return document.querySelectorAll(".mode button"); }
+
+/* ----- 大人メニューの 画面きりかえ -----
+   入口（home）から えらんで 中に入る。中の画面は
+   edit（この日だけ／いつもの の 2つで 同じ画面を使う）・ensh・other     */
+var MPAGES = ["pgHome","pgEdit","pgEnsh","pgOther"];
+var mpage = "home";
+
+function goPage(p){
+  /* 予定の画面から 出るときは 書きかけを 保存して 行を片づける */
+  if(mpage === "edit" && p !== "edit"){
+    commitRows(); save();
+    $("rows").innerHTML = "";
+  }
+  mpage = p;
+  var show = (p === "home") ? "pgHome"
+           : (p === "ensh") ? "pgEnsh"
+           : (p === "other") ? "pgOther" : "pgEdit";
+  MPAGES.forEach(function(id){ $(id).hidden = (id !== show); });
+  if(p === "day" || p === "base"){
+    mpage = "edit";
+    emode = (p === "day") ? "day" : "base";
+    paintMode();
+    renderRows();
+  }
+  if(p === "home") paintHome();
+  if(p === "ensh") paintSettings();
+  $("modal").scrollTop = 0;
+}
+
+/* 入口カードの 下の1行（いまの ようすを 見せる） */
+function paintHome(){
+  $("cardDaySub").textContent = fmtDateJP(todayKey()) + "きょう";
+  $("cardBaseSub").textContent =
+    "朝 " + state.items.morning.length + "まい ／ 夜 " + state.items.evening.length + "まい";
+  var m = state.timing.mode;
+  $("cardEnshSub").textContent = "いま：" +
+    (m === "off"    ? "時間に遅れても ぜんぶ同じ" :
+     m === "strict" ? "時間に遅れたら 銀" : "時間に遅れても 金");
+}
+
+Array.prototype.forEach.call(document.querySelectorAll(".mcard"), function(c){
+  c.addEventListener("click", function(){ goPage(c.dataset.go); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function(b){
+  b.addEventListener("click", function(){ goPage("home"); });
+});
 
 function openModal(){
   eslot = (view === "cal") ? slot : view;
   edate = todayKey();
-  /* 開くたびに「この日だけ かえる」から始める（毎日 いちばん使うのはこちら） */
   emode = "day";
   Array.prototype.forEach.call(segs(), function(b){ b.classList.toggle("on", b.dataset.eslot === eslot); });
   paintSettings();
-  paintMode();
-  renderRows();
+  $("rows").innerHTML = "";
+  mpage = "home";
+  goPage("home");
   $("modal").classList.add("show");
 }
 function closeModal(){
-  commitRows(); save();
+  if(mpage === "edit") commitRows();
+  save();
   $("modal").classList.remove("show");
   render();
 }
 $("closeBtn").addEventListener("click", closeModal);
+$("homeX").addEventListener("click", closeModal);
 $("modal").addEventListener("click", function(e){ if(e.target === this) closeModal(); });
 
 Array.prototype.forEach.call(segs(), function(b){
@@ -2012,17 +2233,10 @@ Array.prototype.forEach.call(segs(), function(b){
     renderRows();
   });
 });
-Array.prototype.forEach.call(modes(), function(b){
-  b.addEventListener("click", function(){
-    commitRows();
-    emode = b.dataset.mode;
-    paintMode();
-    renderRows();
-  });
-});
 function paintMode(){
-  Array.prototype.forEach.call(modes(), function(b){ b.classList.toggle("on", b.dataset.mode === emode); });
   var day = (emode === "day");
+  $("editTitle").textContent = day ? "この日だけ 予定を変える" : "いつもの予定を変える";
+  $("editHead").className = "mhead " + (day ? "h-day" : "h-base");
   $("datebar").style.display    = day ? "" : "none";
   $("hintDay").style.display    = day ? "" : "none";
   $("hintBase").style.display   = day ? "none" : "";
@@ -2299,7 +2513,9 @@ $("ioLoad").addEventListener("click", function(){
       if(typeof data.timing.grace === "number") state.timing.grace = data.timing.grace;
     }
     ensureIds();
-    save(); paintSettings(); setTitle(); renderRows(); render();
+    save(); paintSettings(); setTitle();
+    if(mpage === "edit") renderRows();
+    render();
     toast("読み込みました");
   });
 });
@@ -2328,15 +2544,17 @@ $("iconChk").addEventListener("change", function(){
 });
 
 /* じかんの えんしゅつ */
-Array.prototype.forEach.call(document.querySelectorAll("#timingSeg button"), function(b){
-  b.addEventListener("click", function(){
-    state.timing.mode = b.dataset.tm;
+Array.prototype.forEach.call(document.querySelectorAll("#timingSeg .tmopt"), function(l){
+  var r = l.querySelector("input");
+  if(!r) return;
+  r.addEventListener("change", function(){
+    state.timing.mode = l.dataset.tm;
     save(); paintSettings();
   });
 });
 $("graceSel").addEventListener("change", function(){
   state.timing.grace = parseInt(this.value, 10) || 0;
-  save();
+  save(); paintSettings();
 });
 
 function buildPalette(){
