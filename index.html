@@ -108,7 +108,11 @@ body{
 .card{perspective:900px;background:none;border:none;padding:0;cursor:pointer;font-family:var(--font);
   width:100%;justify-self:center;container-type:inline-size}
 .inner{position:relative;width:100%;aspect-ratio:1/1;transform-style:preserve-3d;
-  transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+  /* めくりの動き。前のカーブ（.3,1.5,.5,1）は 勢いよすぎて 150msで回り終わり、
+     残りは 目に見えない微調整だった＝「クルンが早すぎる」。
+     いまは 650ms かけて ゆっくり回し、最後に ほんの少しだけ 行きすぎて止まる。
+     0ms:0度 → 195ms:48度 → 325ms:127度 → 455ms:169度 → 650ms:180度 */
+  transition:transform .65s cubic-bezier(.45,.05,.35,1.08)}
 .card.done .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -179,15 +183,16 @@ body{
    めくったカードの「表」が 鏡文字のまま 裏に重なって見えることがある。
    そこで カードが 真横（90度）を向く瞬間に showback を付け外しして、
    どの端末でも かならず 片面だけが 見えるようにする（付け外しは JS の flipFace）。
-   その「瞬間」は めくり時間の半分ではない。くわしくは flipFace の FLIP_HALF を見ること。
+   入れかえる「瞬間」は 実際の回転を見て決めている（flipFace を見ること）。
    CSS の遅延に頼らないのは、画面が止まっている端末で 途中のまま 固まるのを避けるため */
 .front{opacity:1}
 .back{opacity:0}
 .card.showback .front{opacity:0;pointer-events:none}
 .card.showback .back{opacity:1}
 
-.card:active .inner{transform:scale(.96)}
-.card.done:active .inner{transform:rotateY(180deg) scale(.96)}
+/* 押したときの へこみだけは すぐ返す（めくりの 650ms を待たせない） */
+.card:active .inner{transform:scale(.96);transition:transform .12s ease-out}
+.card.done:active .inner{transform:rotateY(180deg) scale(.96);transition:transform .12s ease-out}
 .card.next .front{outline:5px solid #ff9f43;outline-offset:-3px;animation:nextglow 1.6s ease-in-out infinite}
 @keyframes nextglow{0%,100%{box-shadow:0 5px 0 rgba(0,0,0,.13),0 0 0 0 rgba(255,159,67,.55)}
   50%{box-shadow:0 5px 0 rgba(0,0,0,.13),0 0 0 12px rgba(255,159,67,0)}}
@@ -1310,21 +1315,36 @@ function paintNow(){
 /* ===================================================================
    タップ
    =================================================================== */
-/* カードが 真横（90度）を向く瞬間に 表と裏を 入れかえる。
+/* カードが 真横（90度）を向いた瞬間に 表と裏を 入れかえる。
    backface-visibility が きかない端末（iPhone）でも 重なって見えないようにする。
 
-   FLIP_HALF は「時間の半分」ではない。.inner の動きは
-   transition:.55s cubic-bezier(.3,1.5,.5,1) ＝ 勢いよく回って行きすぎてから戻る形なので、
-   90度を通過するのは 550ms の半分ではなく わずか 64ms。
-   ここを 270ms にしていたため、64〜270ms のあいだ カードが真っ白になり、
-   回り終わってから 裏面が パッと出ていた（＝「クルってまわらない」）。 */
-var FLIP_HALF = 65;
+   「何ミリ秒後」と 決め打ちにしない。めくりの速さやカーブを変えたときに
+   その数字を 直しわすれると、入れかえが ずれて
+   カードが真っ白になったり、表が鏡文字で重なったりする（11/11・12/01に両方やった）。
+   そこで 実際の回転を 毎コマ見て、本当に 90度を過ぎた瞬間に 入れかえる。 */
+function stopFlipWatch(el){
+  if(el._flipRAF){ cancelAnimationFrame(el._flipRAF); el._flipRAF = null; }
+  if(el._flipT){ clearTimeout(el._flipT); el._flipT = null; }
+}
 function flipFace(el, toBack){
-  if(el._flipT) clearTimeout(el._flipT);
-  el._flipT = setTimeout(function(){
-    el._flipT = null;
+  var inner = el.querySelector(".inner");
+  if(!inner) return;
+  stopFlipWatch(el);
+  function swap(){
+    stopFlipWatch(el);
     el.classList.toggle("showback", !!toBack);
-  }, FLIP_HALF);
+  }
+  function step(){
+    /* matrix の 1つめは cos(回転角)。マイナス＝90度を過ぎて 裏がこちらを向いた */
+    var t = getComputedStyle(inner).transform, cos = 1;   /* none ＝ 0度 */
+    if(t && t.indexOf("matrix") === 0) cos = parseFloat(t.slice(t.indexOf("(") + 1));
+    if(isNaN(cos)) cos = 1;
+    if((cos < 0) === !!toBack){ swap(); return; }
+    el._flipRAF = requestAnimationFrame(step);
+  }
+  /* 画面が止まっている端末や アニメが効かない場合でも かならず 入れかわるようにする保険 */
+  el._flipT = setTimeout(swap, 900);
+  el._flipRAF = requestAnimationFrame(step);
 }
 
 function toggle(it, el){
